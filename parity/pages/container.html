@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>core-container</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; color: #111827; background: #fff; }
+  h2 { font-size: 16px; margin: 20px 0 8px; }
+  .row { display: flex; gap: 16px; align-items: flex-start; }
+
+  /* --- container queries --- */
+  .cq { container-type: inline-size; border: 2px solid #9ca3af; padding: 8px; background: #f9fafb; }
+  .cq.wide { width: 640px; }
+  .cq.narrow { width: 280px; }
+  .cq-box { padding: 10px; background: #e5e7eb; border: 1px solid #9ca3af; border-radius: 6px; }
+  .cq-flag { display: none; margin-top: 6px; padding: 4px 8px; background: #16a34a; color: #fff; border-radius: 4px; font-size: 12px; font-weight: 700; }
+  @container (min-width: 500px) {
+    .cq-box { background: #bbf7d0; border-color: #16a34a; padding: 18px; }
+    .cq-flag { display: block; }
+    .cq-cols { display: flex; gap: 8px; }
+    .cq-cols > div { flex: 1; }
+  }
+  .cq-cols > div { display: block; background: #e0e7ff; border: 1px solid #6366f1; padding: 6px; border-radius: 4px; }
+  .cq-cols { display: block; }
+
+  /* named container */
+  .named { container: card / inline-size; width: 420px; border: 2px dashed #a78bfa; padding: 8px; }
+  @container card (min-width: 400px) {
+    .named-inner { background: #ede9fe; border-color: #7c3aed; }
+  }
+  .named-inner { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+
+  /* --- @layer ordering --- */
+  .layered { padding: 10px; color: #fff; border-radius: 6px; }
+  @layer base, overrides;
+  @layer overrides {
+    .layered { background: #16a34a; }
+  }
+  @layer base {
+    .layered { background: #dc2626; }
+  }
+
+  /* --- @supports --- */
+  .sup { padding: 10px; border-radius: 6px; background: #e5e7eb; border: 1px solid #9ca3af; }
+  @supports (display: grid) {
+    .sup { background: #dbeafe; border-color: #3b82f6; }
+  }
+  @supports not (display: grid) {
+    .sup { background: #fee2e2; }
+  }
+
+  /* --- :has() probe --- */
+  .hascard { width: 220px; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; background: #f9fafb; }
+  .hascard:has(.thumb) { background: #fef3c7; border-color: #f59e0b; }
+  .hascard .thumb { display: inline-block; width: 30px; height: 20px; background: #94a3b8; border-radius: 3px; margin-right: 6px; }
+
+  /* --- modern color functions --- */
+  .swatch { width: 150px; height: 64px; border-radius: 8px; border: 1px solid #00000022; display: flex; align-items: flex-end; padding: 4px 6px; font-size: 11px; color: #fff; }
+  .c-oklch { background: oklch(65% 0.2 250); }
+  .c-mix { background: color-mix(in srgb, #2563eb 60%, #ec4899); }
+  .c-lightdark { background: light-dark(#1d4ed8, #0b1020); color: light-dark(#ffffff, #e5e7eb); }
+  .c-hsl { background: hsl(150 60% 40%); }
+  .c-oklch-mix { background: color-mix(in oklch, #f59e0b 55%, #4f46e5); }
+  .colormode { color-scheme: light; }
+
+  /* --- nesting probe --- */
+  .nest { padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; }
+  .nest .n1 { padding: 6px; }
+  .nest .n1 .deep { background: #fde68a; padding: 4px; }
+</style>
+</head>
+<body>
+  <h2>@container width queries</h2>
+  <div class="row">
+    <div class="cq wide">
+      <div class="cq-box">Wide container (640px): should be green with padding 18px and the flag visible.
+        <div class="cq-flag">@container matched: wide</div>
+        <div class="cq-cols"><div>col 1</div><div>col 2</div><div>col 3</div></div>
+      </div>
+    </div>
+    <div class="cq narrow">
+      <div class="cq-box">Narrow container (280px): stays gray, flag hidden, cols stacked.
+        <div class="cq-flag">@container matched: narrow</div>
+        <div class="cq-cols"><div>col 1</div><div>col 2</div><div>col 3</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>named container</h2>
+  <div class="named"><div class="named-inner">container: card / inline-size — width 420, should be purple.</div></div>
+
+  <h2>@layer ordering (overrides should win -> green)</h2>
+  <div class="layered">@layer probe</div>
+
+  <h2>@supports (display: grid) (should be blue)</h2>
+  <div class="sup">@supports probe</div>
+
+  <h2>:has() probe (cards containing an image should be amber)</h2>
+  <div class="row">
+    <div class="hascard"><span class="thumb"></span>card with thumb</div>
+    <div class="hascard">card without thumb</div>
+  </div>
+
+  <h2>modern color functions</h2>
+  <div class="row colormode">
+    <div class="swatch c-oklch">oklch()</div>
+    <div class="swatch c-mix">color-mix srgb</div>
+    <div class="swatch c-lightdark">light-dark()</div>
+    <div class="swatch c-hsl">hsl()</div>
+    <div class="swatch c-oklch-mix">color-mix oklch</div>
+  </div>
+</body>
+</html>

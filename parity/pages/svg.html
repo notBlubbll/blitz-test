@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>core-svg</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --brand: #4f46e5; --soft: #a5b4fc; }
+  body { margin: 0; padding: 24px; font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; color: #111827; background: #fff; }
+  h2 { font-size: 16px; margin: 20px 0 8px; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+  .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px; background: #fafafa; }
+  .cap { font-size: 11px; color: #6b7280; margin-top: 4px; }
+  .svgbg { width: 180px; height: 100px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%23e0e7ff'/%3E%3Ccircle cx='20' cy='20' r='12' fill='%234f46e5'/%3E%3C/svg%3E"); border: 1px solid #c7d2fe; }
+  .svgbg2 { width: 180px; height: 100px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60'%3E%3Crect x='4' y='4' width='92' height='52' rx='10' fill='%23dcfce7' stroke='%2316a34a' stroke-width='3'/%3E%3Cpath d='M20 40 L40 24 L58 34 L80 16' fill='none' stroke='%2316a34a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; border: 1px solid #86efac; }
+</style>
+</head>
+<body>
+  <h2>basic shapes</h2>
+  <div class="row">
+    <div class="card">
+      <svg width="200" height="120" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="8" width="70" height="46" rx="8" fill="#6366f1"></rect>
+        <rect x="90" y="8" width="70" height="46" fill="none" stroke="#ec4899" stroke-width="4"></rect>
+        <circle cx="46" cy="88" r="24" fill="#22c55e"></circle>
+        <ellipse cx="128" cy="88" rx="40" ry="22" fill="#f59e0b" opacity="0.7"></ellipse>
+      </svg>
+      <div class="cap">rect rx / stroke / circle / ellipse opacity</div>
+    </div>
+    <div class="card">
+      <svg width="220" height="120" viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">
+        <line x1="10" y1="14" x2="210" y2="14" stroke="#111827" stroke-width="2"></line>
+        <line x1="10" y1="26" x2="210" y2="26" stroke="#dc2626" stroke-width="3" stroke-dasharray="10 6"></line>
+        <polyline points="12,80 40,48 68,72 96,42 124,66 152,40" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"></polyline>
+        <polygon points="168,52 208,52 188,88" fill="#8b5cf6" stroke="#4c1d95" stroke-width="2"></polygon>
+      </svg>
+      <div class="cap">line dasharray / polyline / polygon</div>
+    </div>
+    <div class="card">
+      <svg width="160" height="120" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 96 C 20 20, 120 20, 120 96 Z" fill="#fde68a" stroke="#b45309" stroke-width="3"></path>
+        <path d="M118 26 l20 20 l-20 20 z" fill="#14b8a6"></path>
+      </svg>
+      <div class="cap">path curves</div>
+    </div>
+  </div>
+
+  <h2>gradient / transform / group</h2>
+  <div class="row">
+    <div class="card">
+      <svg width="220" height="110" viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#3b82f6"></stop>
+            <stop offset="1" stop-color="#ec4899"></stop>
+          </linearGradient>
+        </defs>
+        <rect x="10" y="10" width="200" height="40" rx="8" fill="url(#lg)"></rect>
+        <g transform="translate(110 80) rotate(-18)" fill="#0f766e">
+          <rect x="-64" y="-14" width="128" height="28" rx="6"></rect>
+        </g>
+      </svg>
+      <div class="cap">linearGradient + g transform rotate</div>
+    </div>
+    <div class="card">
+      <svg width="200" height="110" viewBox="0 0 100 55" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="28" cy="27" r="20" fill="#f97316"></circle>
+        <rect x="46" y="10" width="44" height="34" rx="8" fill="#0ea5e9"></rect>
+      </svg>
+      <div class="cap">viewBox 0 0 100 55 scaled to 200x110</div>
+    </div>
+  </div>
+
+  <h2>var() in SVG fill + SVG text</h2>
+  <div class="row">
+    <div class="card">
+      <svg width="200" height="80" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="90" height="70" rx="8" fill="var(--brand)"></rect>
+        <rect x="104" y="4" width="90" height="70" rx="8" fill="var(--soft)"></rect>
+      </svg>
+      <div class="cap">fill="var(--brand)" / var(--soft)</div>
+    </div>
+    <div class="card">
+      <svg width="220" height="80" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="216" height="76" rx="8" fill="#0f172a"></rect>
+        <text x="110" y="46" font-family="Segoe UI, Arial" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">SVG text 123</text>
+      </svg>
+      <div class="cap">SVG &lt;text&gt; element</div>
+    </div>
+  </div>
+
+  <h2>&lt;use&gt; references (same-svg symbol + document sprite)</h2>
+  <div class="row">
+    <div class="card">
+      <svg width="120" height="80" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <symbol id="local-star" viewBox="0 0 20 20"><polygon points="10,0 13,7 20,7 14,12 16,20 10,15 4,20 6,12 0,7 7,7" fill="#f59e0b"></polygon></symbol>
+        </defs>
+        <use href="#local-star" x="10" y="10" width="56" height="56"></use>
+        <use href="#local-star" x="70" y="24" width="34" height="34"></use>
+      </svg>
+      <div class="cap">same-svg &lt;symbol&gt; + &lt;use&gt;</div>
+    </div>
+    <div class="card">
+      <svg class="bi" width="64" height="64"><use href="#sprite-check"></use></svg>
+      <svg class="bi" width="64" height="64"><use href="#sprite-heart"></use></svg>
+      <div class="cap">document sprite via &lt;use href="#sprite-*"&gt;</div>
+    </div>
+  </div>
+
+  <h2>data-URI SVG background</h2>
+  <div class="row">
+    <div class="card"><div class="svgbg"></div><div class="cap">tiled data-uri svg pattern</div></div>
+    <div class="card"><div class="svgbg2"></div><div class="cap">data-uri svg viewBox contain</div></div>
+  </div>
+
+  <!-- document-level SVG sprite (Bootstrap-docs style): symbols referenced by <use> above -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+    <symbol id="sprite-check" viewBox="0 0 16 16"><path fill="#16a34a" d="M13.5 3.5 6 11 2.5 7.5 1.5 8.5 6 13 14.5 4.5z"></path></symbol>
+    <symbol id="sprite-heart" viewBox="0 0 16 16"><path fill="#dc2626" d="M8 14 2 8.2C0.5 6.5 1.4 3.5 4 3.5c1.5 0 2.6 1 4 2.6 1.4-1.6 2.5-2.6 4-2.6 2.6 0 3.5 3 2 4.7z"></path></symbol>
+  </svg>
+</body>
+</html>

@@ -1,0 +1,54 @@
+[package]
+name = "blitz-demo"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+publish = false
+
+[dependencies]
+anyhow = "1"
+# Blitz crates used directly (the published `blitz` facade does not compile with
+# default-features = false, and enabling its `net` feature would drag in reqwest/openssl/tokio
+# that this self-contained demo does not need).
+blitz-dom = { version = "=0.3.0-beta.8", features = [
+    "svg",
+    "woff",
+    "system-fonts",
+    "file-input",
+    "custom-widget",
+    "text-transform-icu",
+    "floats",
+] }
+# Same Stylo static-prefs crate blitz-dom uses internally: lets us flip prefs Blitz leaves at
+# their defaults (e.g. `layout.css.has-selector.enabled` -> :has()).
+stylo_static_prefs = "0.26.0"
+blitz-html = "=0.3.0-beta.8"
+blitz-paint = "=0.3.0-beta.8"
+blitz-shell = { version = "=0.3.0-beta.8", default-features = false, features = ["winit"] }
+blitz-traits = "=0.3.0-beta.8"
+anyrender = "0.16.0"
+anyrender_vello = "0.17.0"
+anyrender_vello_cpu = { version = "0.20.0", features = ["multithreading"] }
+data-url = "0.3"
+peniko = "0.6.0"
+png = "0.18"
+url = "2.5"
+winit = "=0.31.0-beta.5"
+
+# Local patches to blitz-dom 0.3.0-beta.8 (see vendor/blitz-dom): container-query support
+# (`query_container_size` + multi-pass restyle) layered onto the published crate.
+[patch.crates-io]
+blitz-dom = { path = "vendor/blitz-dom" }
+# stylo: parse `@container` in the Servo (non-Gecko) build too (it is gated on `feature = "gecko"`
+# in stylesheets/rule_parser.rs); the rest of Stylo's container-query machinery already exists.
+stylo = { path = "vendor/stylo" }
+
+[profile.dev]
+debug = false
+incremental = false
+
+[profile.release]
+opt-level = 2
+debug = false
+incremental = false
+strip = true

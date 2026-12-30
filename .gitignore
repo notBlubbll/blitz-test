@@ -1,0 +1,7 @@
+# tooling / caches
+/parity/node_modules/
+.mind-automation-state.json
+*.log
+
+# cargo build output lives outside the repo (C:\blitz-demo-target via .cargo/config.toml)
+/target/

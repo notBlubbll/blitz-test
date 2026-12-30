@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>core-units</title>
+<style>
+  * { box-sizing: border-box; }
+  html { font-size: 16px; }
+  body { margin: 0; padding: 24px; font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; color: #111827; background: #fff; }
+  h2 { font-size: 16px; margin: 22px 0 8px; }
+  .row { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 12px; flex-wrap: wrap; }
+  .box { background: #dbeafe; border: 1px solid #3b82f6; padding: 6px; font-size: 12px; }
+  .r1 { width: 10rem; height: 3rem; }
+  .r2 { width: 8em; height: 3em; font-size: 18px; background: #dcfce7; border-color: #22c55e; }
+  .r3 { width: 160px; height: 48px; background: #fef3c7; border-color: #f59e0b; }
+  .r4 { width: 160px; height: 48px; font-size: 22px; background: #fce7f3; border-color: #ec4899; }
+  .pct-wrap { width: 600px; display: flex; gap: 8px; margin-bottom: 12px; }
+  .p1 { width: 25%; height: 44px; }
+  .p2 { width: 50%; height: 44px; background: #dcfce7; border-color: #22c55e; }
+  .p3 { width: 75%; height: 44px; background: #fef3c7; border-color: #f59e0b; }
+  .p4 { flex: 1; height: 44px; background: #fce7f3; border-color: #ec4899; }
+
+  .calc-a { width: calc(100% - 120px); height: 36px; }
+  .calc-b { width: calc(50% + 3rem); height: 36px; background: #dcfce7; border-color: #22c55e; }
+  .calc-c { width: calc((100% - 60px) / 3); height: 36px; background: #fef3c7; border-color: #f59e0b; }
+  .calc-wrap { display: flex; gap: 8px; margin-bottom: 12px; }
+
+  .minw { width: min(360px, 55%); height: 34px; background: #ede9fe; border-color: #8b5cf6; }
+  .maxw { width: max(160px, 25%); height: 34px; background: #fce7f3; border-color: #ec4899; }
+  .clampw { width: clamp(180px, 30%, 300px); height: 34px; background: #ccfbf1; border-color: #14b8a6; }
+
+  .fs-clamp { font-size: clamp(12px, 2vw, 22px); background: #f3f4f6; padding: 4px 8px; }
+  .fs-min { font-size: min(2.5vw, 18px); }
+  .fs-px { font-size: 21px; }
+  .fs-rem { font-size: 1.5rem; }
+  .fs-em { font-size: 1.25em; }
+
+  .ch { width: 20ch; font-family: Consolas, monospace; background: #fef3c7; border-color: #f59e0b; padding: 4px; overflow: hidden; }
+  .vw { width: 40vw; height: 40px; background: #e0e7ff; border-color: #6366f1; }
+  .vh { height: 12vh; width: 120px; background: #fee2e2; border-color: #ef4444; }
+  .vmin { width: 16vmin; height: 16vmin; background: #dcfce7; border-color: #22c55e; }
+
+  .ar-wrap { display: flex; gap: 12px; align-items: flex-start; }
+  .ar1 { width: 180px; aspect-ratio: 16 / 9; background: #dbeafe; border: 1px solid #3b82f6; }
+  .ar2 { height: 110px; aspect-ratio: 1 / 1; background: #fce7f3; border: 1px solid #ec4899; }
+  .ar3 { width: 260px; aspect-ratio: 2; background: #dcfce7; border: 1px solid #22c55e; }
+
+  .center { max-width: 520px; margin: 0 auto; background: #f9fafb; border: 1px dashed #9ca3af; padding: 8px; }
+  .minmax { min-width: 420px; max-width: 640px; min-height: 44px; max-height: 60px; overflow: hidden; background: #ede9fe; border: 1px solid #8b5cf6; padding: 8px; }
+  .fixedh { height: 54px; overflow: hidden; background: #fef3c7; border: 1px solid #f59e0b; padding: 6px; width: 320px; }
+</style>
+</head>
+<body>
+  <h2>rem / em / px heights</h2>
+  <div class="row">
+    <div class="box r1">10rem x 3rem</div>
+    <div class="box r2">8em x 3em (font 18)</div>
+    <div class="box r3">160x48 px</div>
+    <div class="box r4">height 48, font 22</div>
+  </div>
+
+  <h2>percentages</h2>
+  <div class="pct-wrap">
+    <div class="box p1">25%</div><div class="box p2">50%</div><div class="box p3">75%</div><div class="box p4">flex 1</div>
+  </div>
+
+  <h2>calc()</h2>
+  <div class="calc-wrap"><div class="box calc-a">calc(100% - 120px)</div></div>
+  <div class="calc-wrap"><div class="box calc-b">calc(50% + 3rem)</div><div class="box calc-c">calc((100% - 60px) / 3)</div></div>
+
+  <h2>min() / max() / clamp()</h2>
+  <div class="row">
+    <div class="box minw">min(360px, 55%)</div>
+    <div class="box maxw">max(160px, 25%)</div>
+    <div class="box clampw">clamp(180px, 30%, 300px)</div>
+  </div>
+  <div><span class="fs-clamp">clamp font 12px..22px</span> · <span class="fs-min">min(2.5vw, 18px)</span> · <span class="fs-px">21px</span> · <span class="fs-rem">1.5rem</span> · <span class="fs-em">1.25em</span></div>
+
+  <h2>ch / vw / vh / vmin</h2>
+  <div class="row">
+    <div class="ch">20ch monospace text that is longer than twenty characters for sure</div>
+    <div class="box vw">40vw</div>
+    <div class="box vh">12vh</div>
+    <div class="box vmin">16vmin</div>
+  </div>
+
+  <h2>aspect-ratio</h2>
+  <div class="ar-wrap">
+    <div class="ar1">16 / 9 width 180</div>
+    <div class="ar2">1 / 1 height 110</div>
+    <div class="ar3">ratio 2 width 260</div>
+  </div>
+
+  <h2>centering, min/max, overflow</h2>
+  <div class="center">max-width 520, margin auto centered block</div>
+  <div class="row" style="margin-top:10px">
+    <div class="minmax">min-width 420, max-width 640, min-height 44, max-height 60, overflow hidden — this text is long enough to wrap onto a second line and then be clipped vertically by the max-height.</div>
+    <div class="fixedh">height 54 overflow hidden: line one<br>line two<br>line three that should be clipped</div>
+  </div>
+</body>
+</html>

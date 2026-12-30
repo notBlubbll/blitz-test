@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blitz — HTML in, pixels out. Pure Rust.</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #f3f0e9;
+    color: #14161c;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    padding: 34px;
+  }
+  .page { max-width: 1032px; margin: 0 auto; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 30px;
+    padding: 46px 48px 44px 48px;
+    background: linear-gradient(135deg, #0d1426 0%, #1c1a4a 52%, #3b2fb8 100%);
+    box-shadow: 0 30px 70px -28px rgba(24, 22, 74, 0.65);
+    color: #ffffff;
+  }
+  .orb { position: absolute; border-radius: 50%; }
+  .orb-a {
+    width: 420px; height: 420px; right: -110px; top: -170px;
+    background: radial-gradient(circle at center, rgba(129, 140, 248, 0.55) 0%, rgba(129, 140, 248, 0.0) 70%);
+  }
+  .orb-b {
+    width: 360px; height: 360px; left: -150px; bottom: -230px;
+    background: radial-gradient(circle at center, rgba(244, 114, 182, 0.38) 0%, rgba(244, 114, 182, 0.0) 70%);
+  }
+  .hero-main { position: relative; display: flex; align-items: center; gap: 40px; }
+  .hero-copy { flex: 1; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .brand-name { font-size: 17px; font-weight: 700; letter-spacing: 0.4px; color: #e0e7ff; }
+  .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: 2.6px; text-transform: uppercase;
+    color: #a5b4fc; margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0 0 16px 0; font-size: 60px; line-height: 1.02; font-weight: 800;
+    letter-spacing: -2px; color: #ffffff;
+  }
+  h1 .thin { color: #c7d2fe; }
+  .lede {
+    margin: 0 0 26px 0; max-width: 590px; font-size: 18px; line-height: 1.55; color: #cbd5e1;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+  .chip {
+    padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    color: #e0e7ff; background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.20);
+  }
+  .chip.hot { background: rgba(165, 180, 252, 0.24); border-color: rgba(199, 210, 254, 0.55); color: #ffffff; }
+
+  .hero-side { width: 196px; display: flex; flex-direction: column; gap: 11px; }
+  .stat {
+    border-radius: 16px; padding: 13px 16px 12px 16px;
+    background: rgba(255, 255, 255, 0.085); border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .stat-k { font-size: 27px; font-weight: 800; line-height: 1.1; color: #ffffff; letter-spacing: -0.6px; }
+  .stat-v { font-size: 12px; font-weight: 600; color: #c7d2fe; margin-top: 3px; letter-spacing: 0.2px; }
+
+  /* ---------- pipeline ---------- */
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 30px 4px 14px 4px; }
+  .section-title { font-size: 13px; font-weight: 800; letter-spacing: 2.2px; text-transform: uppercase; color: #6b7280; }
+  .section-note { font-size: 13px; color: #8a8f9c; }
+
+  .pipeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 13px; }
+  .step {
+    background: #ffffff; border: 1px solid #e6e1d7; border-radius: 20px; padding: 18px 18px 16px 18px;
+    box-shadow: 0 14px 30px -24px rgba(20, 22, 28, 0.45);
+  }
+  .step-num {
+    width: 34px; height: 34px; border-radius: 11px; margin-bottom: 13px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800; color: #ffffff;
+  }
+  .step-name { font-size: 17px; font-weight: 700; margin-bottom: 5px; color: #14161c; }
+  .step-desc { font-size: 13px; line-height: 1.45; color: #6b7280; }
+  .c1 { background: #4f46e5; }
+  .c2 { background: #7c3aed; }
+  .c3 { background: #db2777; }
+  .c4 { background: #ea580c; }
+  .c5 { background: #0d9488; }
+
+  /* ---------- lower grid ---------- */
+  .lower { display: grid; grid-template-columns: 1.22fr 1fr; gap: 16px; margin-top: 16px; }
+  .card {
+    background: #ffffff; border: 1px solid #e6e1d7; border-radius: 22px; padding: 24px 26px 22px 26px;
+    box-shadow: 0 14px 30px -24px rgba(20, 22, 28, 0.45);
+  }
+  .card-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; color: #14161c; }
+  .card-sub { font-size: 13px; color: #8a8f9c; margin-bottom: 12px; }
+  .row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0ede5; }
+  .row.last { border-bottom: none; padding-bottom: 2px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; flex: none; }
+  .row-text { font-size: 14.5px; line-height: 1.5; color: #3b4250; }
+  .row-text b { color: #14161c; font-weight: 700; }
+
+  .code-card {
+    background: #0f172a; border: 1px solid #1e293b; border-radius: 22px; padding: 22px 24px 20px 24px;
+    box-shadow: 0 22px 44px -26px rgba(15, 23, 42, 0.8);
+  }
+  .code-title {
+    font-size: 11px; font-weight: 800; letter-spacing: 2.2px; text-transform: uppercase;
+    color: #7dd3fc; margin-bottom: 14px;
+  }
+  .code {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 13.5px; line-height: 1.72; color: #e2e8f0;
+  }
+  .ln { display: block; }
+  .k { color: #c084fc; }
+  .f { color: #7dd3fc; }
+  .s { color: #86efac; }
+  .n { color: #fca5a5; }
+  .c { color: #64748b; }
+
+  .foot { margin: 24px 4px 2px 4px; text-align: center; font-size: 13px; color: #8a8f9c; }
+  .foot b { color: #4b5563; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <section class="hero">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="hero-main">
+        <div class="hero-copy">
+          <div class="brand">
+            <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="40" height="40" rx="12" fill="#818cf8"/>
+              <rect x="10" y="9" width="9" height="22" rx="4" fill="#ffffff"/>
+              <circle cx="25" cy="14" r="5" fill="#c7d2fe"/>
+              <circle cx="25" cy="26" r="5" fill="#c7d2fe"/>
+            </svg>
+            <div class="brand-name">Blitz</div>
+          </div>
+          <div class="eyebrow">Pure Rust &middot; No Chromium &middot; No WebView</div>
+          <h1>HTML in.<br><span class="thin">Pixels out.</span></h1>
+          <p class="lede">
+            Everything on this page is one real HTML document with real CSS &mdash; flexbox, grid,
+            gradients, shadows and inline SVG. It was parsed, styled, laid out and rasterized
+            entirely by Blitz in native Rust code. Zero browser processes were launched.
+          </p>
+          <div class="chips">
+            <div class="chip hot">html5ever 0.40</div>
+            <div class="chip">Stylo 0.26</div>
+            <div class="chip">Taffy 0.17</div>
+            <div class="chip">Parley 0.14</div>
+            <div class="chip">Vello CPU 0.20</div>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="stat"><div class="stat-k">0</div><div class="stat-v">Chromium processes</div></div>
+          <div class="stat"><div class="stat-k">0 B</div><div class="stat-v">JavaScript executed</div></div>
+          <div class="stat"><div class="stat-k">100%</div><div class="stat-v">Rust from parse to pixel</div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <div class="section-title">The pipeline</div>
+      <div class="section-note">Every stage is a Rust crate in-process</div>
+    </div>
+
+    <section class="pipeline">
+      <div class="step">
+        <div class="step-num c1">01</div>
+        <div class="step-name">Parse</div>
+        <div class="step-desc">html5ever turns markup into a spec-shaped DOM tree.</div>
+      </div>
+      <div class="step">
+        <div class="step-num c2">02</div>
+        <div class="step-name">Style</div>
+        <div class="step-desc">Stylo &mdash; Firefox&rsquo;s CSS engine &mdash; resolves the cascade and variables.</div>
+      </div>
+      <div class="step">
+        <div class="step-num c3">03</div>
+        <div class="step-name">Layout</div>
+        <div class="step-desc">Taffy computes flexbox and grid geometry for every box.</div>
+      </div>
+      <div class="step">
+        <div class="step-num c4">04</div>
+        <div class="step-name">Text</div>
+        <div class="step-desc">Parley shapes lines and glyphs from system fonts.</div>
+      </div>
+      <div class="step">
+        <div class="step-num c5">05</div>
+        <div class="step-name">Paint</div>
+        <div class="step-desc">blitz-paint records the scene; Vello CPU rasterizes it.</div>
+      </div>
+    </section>
+
+    <section class="lower">
+      <div class="card">
+        <div class="card-title">What you are looking at</div>
+        <div class="card-sub">A screenshot rendered headlessly &mdash; no window, no GPU, no browser.</div>
+        <div class="row">
+          <div class="dot c1"></div>
+          <div class="row-text"><b>Real HTML DOM.</b> Headings, sections, an inline SVG logo and CSS class selectors &mdash; not a canvas drawing.</div>
+        </div>
+        <div class="row">
+          <div class="dot c2"></div>
+          <div class="row-text"><b>Modern CSS.</b> Custom properties, <code>linear-gradient</code> and <code>radial-gradient</code>, border-radius, layered box-shadows, transforms in the layout engine.</div>
+        </div>
+        <div class="row">
+          <div class="dot c3"></div>
+          <div class="row-text"><b>Flexbox and CSS Grid.</b> The hero is a flex row; the pipeline is a five-column grid; the lower section is a two-column grid.</div>
+        </div>
+        <div class="row last">
+          <div class="dot c5"></div>
+          <div class="row-text"><b>One process.</b> The same binary can open this page in a native winit window or render it to PNG, with nothing from Google or Microsoft installed.</div>
+        </div>
+      </div>
+
+      <div class="code-card">
+        <div class="code-title">The whole rendering call</div>
+        <div class="code">
+          <span class="ln"><span class="k">let</span> doc = <span class="f">HtmlDocument::from_markup</span>(html, cfg);</span>
+          <span class="ln">doc.<span class="f">resolve_at_time_origin</span>();</span>
+          <span class="ln"> </span>
+          <span class="ln"><span class="k">let</span> rgba = <span class="f">render_to_buffer</span>&lt;<span class="n">VelloCpuImageRenderer</span>, _&gt;(</span>
+          <span class="ln">    |scene| <span class="f">paint_scene</span>(scene, &amp;<span class="k">mut</span> doc, <span class="s">1.0</span>, w, h, <span class="s">0</span>, <span class="s">0</span>),</span>
+          <span class="ln">    width, height,</span>
+          <span class="ln">);</span>
+          <span class="ln"> </span>
+          <span class="ln"><span class="c">// encode PNG — no browser, no JS, no GPU</span></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="foot">
+      Rendered by <b>Blitz 0.3.0-beta.8</b> &middot; MIT / Apache-2.0 &middot; no Chromium &middot; no WebView &middot; no JavaScript engine
+    </div>
+
+  </div>
+</body>
+</html>

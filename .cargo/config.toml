@@ -1,0 +1,4 @@
+[build]
+# B: is an rclone/WebDAV mount and cannot execute build scripts (Access denied),
+# so the target dir lives on C: with a short path. Keep artifacts lean via profiles.
+target-dir = "C:\\blitz-demo-target"

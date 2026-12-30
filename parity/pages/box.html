@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>core-box</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; color: #111827; background: #f3f4f6; }
+  h2 { font-size: 16px; margin: 20px 0 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+  .b { width: 150px; height: 90px; padding: 8px 12px; background: #fff; color: #374151; font-size: 12px; }
+
+  .b1 { border: 1px solid #111827; }
+  .b2 { border: 4px solid #dc2626; }
+  .b3 { border: 3px dashed #2563eb; }
+  .b4 { border: 3px dotted #16a34a; }
+  .b5 { border: 6px double #9333ea; }
+  .b6 { border: 2px solid #f59e0b; border-radius: 16px; }
+  .b7 { border: 2px solid #0ea5e9; border-radius: 20px 0 20px 0; }
+  .b8 { border: 1px solid #d1d5db; border-radius: 50%; text-align: center; padding-top: 30px; }
+  .b9 { border-top: 4px solid #111827; border-right: 2px solid #ef4444; border-bottom: 8px solid #22c55e; border-left: 1px solid #3b82f6; }
+  .b10 { border: 1px solid #cbd5e1; outline: 3px solid #f97316; outline-offset: 3px; }
+  .b11 { margin: 10px 20px 30px 5px; background: #fef3c7; width: auto; height: auto; padding: 12px; }
+
+  .g1 { background: linear-gradient(to right, #6366f1, #ec4899); color: #fff; }
+  .g2 { background: linear-gradient(45deg, #0ea5e9 0%, #22c55e 50%, #facc15 100%); }
+  .g3 { background: radial-gradient(circle at center, #fde047 0%, #f97316 55%, #7c2d12 100%); }
+  .g4 { background: linear-gradient(135deg, rgba(59,130,246,0.9) 0%, rgba(59,130,246,0.1) 60%), repeating-linear-gradient(45deg, #e5e7eb 0 8px, #ffffff 8px 16px); }
+
+  .s1 { border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.1), 0 6px 14px rgba(0,0,0,0.18); }
+  .s2 { border-radius: 12px; box-shadow: inset 0 2px 8px rgba(0,0,0,0.4); background: #e0e7ff; }
+  .s3 { border-radius: 12px; box-shadow: 5px 5px 0 0 #111827; }
+  .o1 { opacity: 0.5; background: #4f46e5; color: #fff; }
+  .o2 { background: rgba(79, 70, 229, 0.35); border: 1px solid rgba(79,70,229,0.8); }
+  .o3 { background: #10b981; opacity: 0.15; }
+
+  .t1 { background: #dbeafe; border: 1px solid #60a5fa; transform: translate(14px, 8px); }
+  .t2 { background: #dcfce7; border: 1px solid #4ade80; transform: rotate(8deg); }
+  .t3 { background: #fce7f3; border: 1px solid #f472b6; transform: scale(0.85); }
+  .t4 { background: #fef3c7; border: 1px solid #fbbf24; transform: rotate(-6deg) scale(1.05) translateX(6px); }
+  .t-wrap { width: 170px; height: 120px; padding: 16px; }
+
+  .ov1 { width: 160px; height: 70px; overflow: hidden; background: #fff; border: 1px solid #cbd5e1; }
+  .ov2 { width: 160px; height: 70px; overflow: clip; background: #fff; border: 1px solid #cbd5e1; }
+  .ov3 { width: 160px; height: 70px; overflow: scroll; background: #fff; border: 1px solid #cbd5e1; }
+  .ov-inner { width: 260px; height: 120px; background: repeating-linear-gradient(90deg, #93c5fd 0 20px, #bfdbfe 20px 40px); padding: 6px; }
+
+  .sizing-a { width: 200px; height: 60px; padding: 10px; border: 5px solid #111827; background: #fde68a; }
+  .sizing-b { width: 200px; height: 60px; padding: 10px; border: 5px solid #111827; background: #a7f3d0; box-sizing: content-box; }
+  .inline-flow { width: 420px; line-height: 1.6; }
+  .inline-flow .hl { background: #fde68a; padding: 2px 6px; margin: 0 4px; border: 1px solid #f59e0b; }
+</style>
+</head>
+<body>
+  <h2>borders &amp; radius</h2>
+  <div class="row">
+    <div class="b b1">1px solid</div>
+    <div class="b b2">4px solid</div>
+    <div class="b b3">3px dashed</div>
+    <div class="b b4">3px dotted</div>
+    <div class="b b5">6px double</div>
+    <div class="b b6">radius 16</div>
+    <div class="b b7">radius 20 0 20 0</div>
+    <div class="b b8">radius 50%</div>
+    <div class="b b9">mixed borders</div>
+    <div class="b b10">outline 3 offset 3</div>
+  </div>
+  <div class="row"><div class="b b11">margin 10 20 30 5 (auto width)</div></div>
+
+  <h2>gradients</h2>
+  <div class="row">
+    <div class="b g1">linear to right</div>
+    <div class="b g2">linear 45deg stops</div>
+    <div class="b g3">radial circle</div>
+    <div class="b g4">rgba + repeating</div>
+  </div>
+
+  <h2>shadows &amp; opacity</h2>
+  <div class="row">
+    <div class="b s1">layered shadow</div>
+    <div class="b s2">inset shadow</div>
+    <div class="b s3">hard offset shadow</div>
+    <div class="b o1">opacity .5</div>
+    <div class="b o2">rgba .35</div>
+    <div class="b o3">opacity .15 green</div>
+  </div>
+
+  <h2>transforms</h2>
+  <div class="row t-wrap">
+    <div class="b t1">translate</div>
+    <div class="b t2">rotate 8deg</div>
+    <div class="b t3">scale .85</div>
+    <div class="b t4">rotate + scale + translate</div>
+  </div>
+
+  <h2>overflow</h2>
+  <div class="row">
+    <div class="ov1"><div class="ov-inner">overflow hidden inner text</div></div>
+    <div class="ov2"><div class="ov-inner">overflow clip</div></div>
+    <div class="ov3"><div class="ov-inner">overflow scroll</div></div>
+  </div>
+
+  <h2>box-sizing &amp; inline flow</h2>
+  <div class="row">
+    <div class="sizing-a">border-box 200x60 total</div>
+    <div class="sizing-b">content-box 200x60 + padding</div>
+  </div>
+  <div class="inline-flow">Inline flow with <span class="hl">highlighted</span> segments and background <span class="hl">another one</span> that should wrap across lines naturally when the text is long enough to break into a second line.</div>
+</body>
+</html>

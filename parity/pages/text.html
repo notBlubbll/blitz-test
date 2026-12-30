@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>core-text</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font-family: "Segoe UI", Arial, sans-serif; font-size: 16px; line-height: 1.5; color: #111827; background: #fff; }
+  .col { width: 700px; margin-bottom: 14px; background: #f9fafb; border: 1px dashed #d1d5db; padding: 10px 14px; }
+  .narrow { width: 320px; }
+  .narrower { width: 180px; }
+  h1 { margin: 0 0 10px; font-size: 34px; letter-spacing: -0.5px; line-height: 1.15; }
+  h3 { margin: 16px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 1.6px; color: #6b7280; }
+  .center { text-align: center; }
+  .right { text-align: right; }
+  .justify { text-align: justify; }
+  .lh-tight { line-height: 1.1; }
+  .lh-loose { line-height: 2.0; }
+  .ls-wide { letter-spacing: 3px; }
+  .ls-tight { letter-spacing: -1px; }
+  .small { font-size: 12px; }
+  .big { font-size: 22px; }
+  .bold { font-weight: 700; }
+  .semibold { font-weight: 600; }
+  .light { font-weight: 300; }
+  .italic { font-style: italic; }
+  .u { text-decoration: underline; }
+  .strike { text-decoration: line-through; }
+  .overline { text-decoration: overline; }
+  .pre { white-space: pre; font-family: Consolas, monospace; font-size: 13px; background: #f3f4f6; padding: 6px; overflow: hidden; }
+  .prewrap { white-space: pre-wrap; font-family: Consolas, monospace; font-size: 13px; }
+  .nowrap { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .breakall { word-break: break-all; }
+  .breakword { overflow-wrap: break-word; }
+  .truncate { width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #fee2e2; }
+  .inline-block { display: inline-block; width: 110px; background: #dbeafe; padding: 4px 6px; margin: 2px; vertical-align: top; }
+  .inline-block.mid { vertical-align: middle; }
+  .inline-block.bot { vertical-align: bottom; }
+  .spans span { background: #fef3c7; padding: 2px 4px; }
+  .spans .raised { font-size: 11px; vertical-align: super; }
+  .spans .lowered { font-size: 11px; vertical-align: sub; }
+  .spans .smallcaps { font-variant: small-caps; }
+  ul.inline { list-style: none; padding: 0; margin: 0; }
+  ul.inline li { display: inline; margin-right: 10px; color: #1d4ed8; }
+  ul.disc { padding-left: 26px; margin: 6px 0; }
+  ul.disc li { margin-bottom: 3px; }
+  ol.lower { padding-left: 30px; list-style-type: lower-alpha; }
+  ol.roman { list-style-type: upper-roman; }
+  ul.none { list-style: none; padding-left: 8px; }
+  blockquote { margin: 10px 0; padding: 8px 16px; border-left: 4px solid #818cf8; background: #eef2ff; font-style: italic; color: #3730a3; }
+  code { font-family: Consolas, monospace; font-size: 14px; background: #f3f4f6; padding: 1px 4px; border-radius: 3px; }
+  kbd { font-family: Consolas, monospace; font-size: 12px; border: 1px solid #9ca3af; border-bottom-width: 2px; border-radius: 4px; padding: 1px 5px; background: #f9fafb; }
+  mark { background: #fde68a; padding: 0 2px; }
+</style>
+</head>
+<body>
+  <div class="col">
+    <h1>A heading with a fairly long title that wraps onto two lines at narrow widths</h1>
+    <p>The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs. How vexingly quick daft zebras jump! Sphinx of black quartz, judge my vow.</p>
+  </div>
+
+  <h3>alignment</h3>
+  <div class="col center">Centered text: The quick brown fox jumps over the lazy dog.</div>
+  <div class="col right">Right aligned text: The quick brown fox jumps over the lazy dog.</div>
+  <div class="col justify">Justified text: The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs. How vexingly quick daft zebras jump! Sphinx of black quartz, judge my vow. The five boxing wizards jump quickly.</div>
+
+  <h3>line-height / letter-spacing</h3>
+  <div class="col lh-tight">Tight line-height 1.1: one line wraps here with enough words to make at least two lines of text for comparison.</div>
+  <div class="col lh-loose">Loose line-height 2.0: one line wraps here with enough words to make at least two lines of text for comparison.</div>
+  <div class="col ls-wide">Letter spacing 3px: spaced out letters.</div>
+  <div class="col ls-tight">Letter spacing -1px: tight letters.</div>
+
+  <h3>weights / styles / decorations</h3>
+  <div class="col">
+    <span class="light">Light 300</span> · <span>Regular 400</span> · <span class="semibold">Semibold 600</span> · <span class="bold">Bold 700</span> ·
+    <b>b</b> · <strong>strong</strong> · <span class="italic">italic</span> · <em>em</em> · <i>i</i> ·
+    <span class="u">underline</span> · <span class="strike">line-through</span> · <span class="overline">overline</span> · <s>s</s> · <u>u</u>
+  </div>
+  <div class="col small">Small 12px: abcdefghijklmnopqrstuvwxyz 0123456789</div>
+  <div class="col big">Big 22px: abcdefghijklmnopqrstuvwxyz 0123456789</div>
+
+  <h3>white-space</h3>
+  <div class="col"><div class="pre">pre:   three   spaces
+and a newline     with tail</div></div>
+  <div class="col narrow"><div class="prewrap">pre-wrap: a long line that should wrap at the container edge while preserving     spaces and newlines.</div></div>
+  <div class="col narrow"><div class="nowrap">nowrap: this line does not wrap and gets clipped by its container</div></div>
+  <div class="col"><div class="truncate">truncate: this text is too long for 220px so it should end with an ellipsis</div></div>
+
+  <h3>wrapping / breaking</h3>
+  <div class="col narrower breakall">supercalifragilisticexpialidocious verylongwordthatmustbreak rule</div>
+  <div class="col narrower breakword">A paragraph with a verylongwordthatcannotfitotherwise in it.</div>
+  <div class="col narrow">normal wrap: a b c d e f g h i j k l m n o p q r s t u v w x y z a b c d e f g h i j k l m n o p</div>
+
+  <h3>inline-block &amp; vertical-align</h3>
+  <div class="col">
+    Text before
+    <span class="inline-block">inline-block top with two lines</span>
+    <span class="inline-block mid">middle</span>
+    <span class="inline-block bot">bottom</span>
+    after text
+  </div>
+
+  <h3>inlines / sub / sup / small-caps</h3>
+  <div class="col spans">Normal text <span class="raised">sup</span> and <span class="lowered">sub</span> and <span class="smallcaps">Small Caps Text</span> and <mark>highlighted</mark> and <code>inline_code()</code> and <kbd>Ctrl</kbd>+<kbd>C</kbd>.</div>
+
+  <h3>lists</h3>
+  <ul class="inline"><li>Home</li><li>About</li><li>Contact</li><li>Blog</li></ul>
+  <ul class="disc"><li>First item</li><li>Second item with a longer description that wraps to the next line inside the list</li><li>Third<ul class="disc"><li>Nested A</li><li>Nested B</li></ul></li></ul>
+  <ol class="lower"><li>alpha one</li><li>alpha two</li><li>alpha three</li></ol>
+  <ol class="roman"><li>roman one</li><li>roman two</li></ol>
+  <ul class="none"><li>no marker 1</li><li>no marker 2</li></ul>
+
+  <h3>blockquote</h3>
+  <blockquote>A quoted paragraph of text that is long enough to wrap across more than one line in the blockquote box for testing.</blockquote>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>core-colors</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --ink: #111827; --paper: #ffffff; }
+  body { margin: 0; padding: 24px; font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; color: var(--ink); background: var(--paper); }
+  h2 { font-size: 16px; margin: 20px 0 8px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .sw { width: 116px; height: 56px; border-radius: 8px; border: 1px solid #00000022; padding: 4px 6px; font-size: 11px; color: #fff; display: flex; align-items: flex-end; }
+  .named { background: rebeccapurple; }
+  .hex3 { background: #f0a; }
+  .hex6 { background: #0ea5e9; }
+  .hex8 { background: #22c55e80; }
+  .rgb { background: rgb(234, 179, 8); }
+  .rgba { background: rgba(239, 68, 68, 0.55); }
+  .hsl { background: hsl(199 89% 48%); }
+  .hsla { background: hsla(271, 91%, 65%, 0.45); }
+  .transparent { background: transparent; border: 1px dashed #6b7280; color: #111827; }
+  .current { color: #7c3aed; border: 3px solid currentColor; background: #fff; }
+  .inherit-box { color: #b91c1c; background: #fee2e2; }
+  .inherit-box > span { color: inherit; background: #fff; padding: 2px 4px; }
+  .op-colors { width: 360px; height: 56px; background: linear-gradient(90deg, #2563eb, rgba(236, 72, 153, 0.25)); border-radius: 8px; }
+  .border-colors { width: 180px; height: 56px; background: #f9fafb; border-radius: 8px; border-top: 6px solid #ef4444; border-right: 6px solid #22c55e; border-bottom: 6px solid #3b82f6; border-left: 6px solid #eab308; }
+  .bg-clip { width: 220px; height: 56px; background: linear-gradient(90deg, #f97316, #ec4899); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: #fff; }
+  .shadows { width: 180px; height: 60px; background: #fff; border-radius: 10px; box-shadow: 4px 4px 0 #111827, -4px 4px 0 #6366f1, 0 10px 20px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+  <h2>named / hex / rgb / hsl</h2>
+  <div class="row">
+    <div class="sw named">rebeccapurple</div>
+    <div class="sw hex3">#f0a</div>
+    <div class="sw hex6">#0ea5e9</div>
+    <div class="sw hex8">#22c55e80</div>
+    <div class="sw rgb">rgb(234,179,8)</div>
+    <div class="sw rgba" style="color:#111">rgba(239,68,68,.55)</div>
+    <div class="sw hsl">hsl(199 89% 48%)</div>
+    <div class="sw hsla" style="color:#111">hsla(271,91%,65%,.45)</div>
+  </div>
+  <div class="row">
+    <div class="sw transparent">transparent</div>
+    <div class="sw current">currentColor border</div>
+    <div class="inherit-box">inherited red text <span>inherit span</span></div>
+    <div class="op-colors"></div>
+    <div class="border-colors"></div>
+    <div class="bg-clip">gradient bg</div>
+    <div class="shadows"></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>core-forms</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; color: #111827; background: #fff; }
+  h2 { font-size: 16px; margin: 22px 0 10px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; max-width: 900px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  label { font-size: 13px; font-weight: 600; color: #374151; }
+  .hint { font-size: 12px; color: #6b7280; }
+  input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="search"], textarea, select {
+    font: inherit; color: #111827; background: #fff; border: 1px solid #9ca3af; border-radius: 6px; padding: 8px 10px; width: 100%;
+  }
+  input::placeholder, textarea::placeholder { color: #9ca3af; }
+  input:focus, textarea:focus, select:focus { outline: 3px solid #bfdbfe; outline-offset: 1px; border-color: #2563eb; }
+  input:disabled, select:disabled, textarea:disabled, button:disabled { background: #f3f4f6; color: #9ca3af; border-color: #d1d5db; }
+  input[readonly] { background: #f9fafb; border-style: dashed; }
+  .sm { padding: 4px 8px !important; font-size: 12px !important; }
+  .lg { padding: 12px 14px !important; font-size: 17px !important; }
+  textarea { min-height: 84px; resize: none; }
+  select[multiple] { height: 96px; }
+  .checkrow { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .checkrow input { width: 16px; height: 16px; margin: 0; }
+  fieldset { border: 1px solid #d1d5db; border-radius: 8px; padding: 12px 16px 14px; margin: 0; }
+  legend { font-size: 13px; font-weight: 700; padding: 0 6px; color: #374151; }
+  .input-group { display: flex; }
+  .input-group .addon { display: flex; align-items: center; padding: 0 12px; background: #f3f4f6; border: 1px solid #9ca3af; border-right: none; border-radius: 6px 0 0 6px; color: #4b5563; }
+  .input-group input { border-radius: 0 6px 6px 0; }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn { font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 6px; border: 1px solid #2563eb; background: #2563eb; color: #fff; }
+  .btn.secondary { background: #fff; color: #374151; border-color: #9ca3af; }
+  .btn.round { border-radius: 999px; background: #059669; border-color: #059669; }
+  .range-row { display: flex; align-items: center; gap: 12px; }
+  input[type="range"] { width: 220px; }
+  .color-row { display: flex; gap: 12px; align-items: center; }
+  input[type="color"] { width: 48px; height: 32px; padding: 2px; }
+</style>
+</head>
+<body>
+  <h2>text-like inputs</h2>
+  <div class="grid2">
+    <div class="field"><label for="f-name">Name</label><input id="f-name" type="text" value="Ada Lovelace"></div>
+    <div class="field"><label for="f-ph">Placeholder</label><input id="f-ph" type="text" placeholder="Type something here"></div>
+    <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" value="ada@example.com"></div>
+    <div class="field"><label for="f-pass">Password</label><input id="f-pass" type="password" value="hunter2secret"></div>
+    <div class="field"><label for="f-num">Number</label><input id="f-num" type="number" value="42"></div>
+    <div class="field"><label for="f-dis">Disabled</label><input id="f-dis" type="text" value="cannot edit" disabled></div>
+    <div class="field"><label for="f-ro">Readonly</label><input id="f-ro" type="text" value="read only value" readonly></div>
+    <div class="field"><label for="f-search">Search</label><input id="f-search" type="search" placeholder="Search…"></div>
+    <div class="field"><label for="f-sm">Small input</label><input id="f-sm" class="sm" type="text" value="small"></div>
+    <div class="field"><label for="f-lg">Large input</label><input id="f-lg" class="lg" type="text" value="large text"></div>
+    <div class="field"><label for="f-miss">Empty</label><input id="f-miss" type="text" value=""></div>
+    <div class="field"><label for="f-url">URL</label><input id="f-url" type="url" value="https://example.com/path?q=1"></div>
+  </div>
+
+  <h2>textarea / select</h2>
+  <div class="grid2">
+    <div class="field"><label for="f-ta">Textarea</label><textarea id="f-ta">Two lines of text in a textarea.
+Second line here.</textarea></div>
+    <div class="field"><label for="f-sel">Select</label>
+      <select id="f-sel"><option>First option</option><option selected>Second option (selected)</option><option>Third option</option></select>
+      <span class="hint">Helper text under the select.</span>
+    </div>
+    <div class="field"><label for="f-multi">Multiple select</label>
+      <select id="f-multi" multiple><option selected>Alpha</option><option>Beta</option><option selected>Gamma</option><option>Delta</option></select>
+    </div>
+    <div class="field"><label for="f-seldis">Disabled select</label>
+      <select id="f-seldis" disabled><option>Disabled choice</option></select>
+    </div>
+  </div>
+
+  <h2>checkboxes / radios / fieldset</h2>
+  <div class="grid2">
+    <fieldset>
+      <legend>Checkboxes</legend>
+      <div class="checkrow"><input id="c1" type="checkbox" checked><label for="c1">Checked box</label></div>
+      <div class="checkrow"><input id="c2" type="checkbox"><label for="c2">Unchecked box</label></div>
+      <div class="checkrow"><input id="c3" type="checkbox" disabled><label for="c3">Disabled unchecked</label></div>
+      <div class="checkrow"><input id="c4" type="checkbox" checked disabled><label for="c4">Disabled checked</label></div>
+    </fieldset>
+    <fieldset>
+      <legend>Radio group</legend>
+      <div class="checkrow"><input id="r1" type="radio" name="rg" checked><label for="r1">Option one</label></div>
+      <div class="checkrow"><input id="r2" type="radio" name="rg"><label for="r2">Option two</label></div>
+      <div class="checkrow"><input id="r3" type="radio" name="rg" disabled><label for="r3">Option three (disabled)</label></div>
+    </fieldset>
+  </div>
+
+  <h2>buttons &amp; input group</h2>
+  <div class="grid2">
+    <div class="btns">
+      <button type="button" class="btn">Primary button</button>
+      <button type="button" class="btn secondary">Secondary</button>
+      <button type="button" class="btn round">Round</button>
+      <button type="button" class="btn" disabled>Disabled</button>
+      <input type="submit" class="btn secondary" value="Input submit">
+    </div>
+    <div class="input-group">
+      <span class="addon">@</span><input type="text" placeholder="username" value="ada">
+    </div>
+    <div class="input-group">
+      <input type="text" value="grouped"><span class="addon" style="border:1px solid #9ca3af;border-left:none;border-radius:0 6px 6px 0">.00</span>
+    </div>
+    <div class="field"><label for="f-range">Range</label><div class="range-row"><input id="f-range" type="range" min="0" max="100" value="35"><span>35 / 100</span></div></div>
+    <div class="field"><label for="f-file">File input</label><input id="f-file" type="file"></div>
+  </div>
+</body>
+</html>

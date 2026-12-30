@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blitz live — host-driven DOM, no Chromium, no JS</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    padding: 36px;
+  }
+
+  /* Theme variables. The host toggles the class on <body id="page">. */
+  body.theme-light {
+    --bg: #f3f0e9;
+    --card: #ffffff;
+    --text: #14161c;
+    --muted: #6b7280;
+    --border: #e6e1d7;
+    --accent: #4f46e5;
+    --accent-strong: #4338ca;
+    --track: #e9e5dc;
+    --status-bg: #f7f5f0;
+    --shadow: rgba(24, 22, 74, 0.30);
+    --chip-bg: #eef2ff;
+    --chip-text: #4338ca;
+  }
+  body.theme-dark {
+    --bg: #0b1020;
+    --card: #141b30;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --border: #26314d;
+    --accent: #818cf8;
+    --accent-strong: #6366f1;
+    --track: #1f2a44;
+    --status-bg: #0f1628;
+    --shadow: rgba(0, 0, 0, 0.65);
+    --chip-bg: #1e1b4b;
+    --chip-text: #c7d2fe;
+  }
+  body.theme-light { background: var(--bg); color: var(--text); }
+  body.theme-dark  { background: var(--bg); color: var(--text); }
+
+  .shell { width: 940px; }
+  .app {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 34px 42px 30px 42px;
+    box-shadow: 0 30px 70px -30px var(--shadow);
+  }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .eyebrow {
+    font-size: 12px; font-weight: 800; letter-spacing: 2.4px; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .pill {
+    font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+    background: var(--chip-bg); color: var(--chip-text);
+  }
+  h1 { margin: 0 0 10px 0; font-size: 44px; font-weight: 800; letter-spacing: -1.4px; color: var(--text); }
+  .lede { margin: 0 0 20px 0; font-size: 16.5px; line-height: 1.55; color: var(--muted); max-width: 780px; }
+
+  .counter-box {
+    background: var(--status-bg);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 22px 26px 24px 26px;
+    margin-bottom: 18px;
+  }
+  .count-row { display: flex; align-items: baseline; justify-content: space-between; }
+  #count {
+    font-size: 104px; font-weight: 800; line-height: 1.0; letter-spacing: -5px;
+    color: var(--accent);
+  }
+  .count-note { font-size: 13px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+  .goal-head { display: flex; align-items: baseline; justify-content: space-between; margin: 14px 0 8px 0; }
+  .goal-caption { font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+  #progress-label { font-size: 14px; font-weight: 700; color: var(--text); }
+  .track { height: 14px; border-radius: 999px; background: var(--track); overflow: hidden; }
+  .bar {
+    height: 14px; width: 0%; border-radius: 999px;
+    background: linear-gradient(90deg, #6366f1 0%, #a855f7 55%, #ec4899 100%);
+  }
+
+  .buttons { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
+  .btn {
+    font-family: inherit; font-size: 17px; font-weight: 700;
+    padding: 13px 24px; border-radius: 14px; border: 1px solid var(--accent);
+    background: var(--accent); color: #ffffff; cursor: pointer;
+  }
+  .btn:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+  .btn.ghost { background: transparent; color: var(--text); border-color: var(--border); }
+  .btn.ghost:hover { background: var(--track); }
+
+  .status {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 13px; line-height: 1.5; color: var(--muted);
+    background: var(--status-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 16px;
+  }
+  .foot {
+    margin-top: 16px; text-align: center; font-size: 12.5px; color: var(--muted);
+  }
+</style>
+</head>
+<body id="page" class="theme-light">
+  <div class="shell">
+    <div class="app">
+      <div class="top">
+        <div class="eyebrow">Pure Rust HTML &middot; No Chromium &middot; No JS engine</div>
+        <div class="pill">Blitz 0.3.0-beta.8</div>
+      </div>
+      <h1>Host-driven DOM</h1>
+      <p class="lede">
+        Rust owns the state; Blitz owns style, layout and paint. A click arrives as a DOM event,
+        the host patches text nodes, a class and an inline style &mdash; and Blitz restyles,
+        re-lays out and repaints. No script ran anywhere.
+      </p>
+
+      <div class="counter-box">
+        <div class="count-row">
+          <div id="count">0</div>
+          <div class="count-note">clicks counted by Rust</div>
+        </div>
+        <div class="goal-head">
+          <div class="goal-caption">Click goal: 10</div>
+          <div id="progress-label">0% of goal</div>
+        </div>
+        <div class="track"><div id="bar" class="bar" style="width: 0%"></div></div>
+      </div>
+
+      <div class="buttons">
+        <button type="button" class="btn" data-action="dec">- 1</button>
+        <button type="button" class="btn" data-action="inc">+ 1</button>
+        <button type="button" class="btn ghost" data-action="reset">Reset</button>
+        <button type="button" class="btn ghost" data-action="theme">Toggle theme</button>
+      </div>
+
+      <div id="status" class="status">host: ready — click a button</div>
+    </div>
+    <div class="foot">click &rarr; EventDriver &rarr; HostEventHandler &rarr; DocumentMutator &rarr; restyle / relayout / repaint</div>
+  </div>
+</body>
+</html>

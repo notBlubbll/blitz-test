@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>core-position</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; color: #111827; background: #fff; }
+  h2 { font-size: 16px; margin: 22px 0 8px; }
+  .k { font-size: 12px; padding: 2px 6px; border-radius: 4px; }
+
+  .rel-wrap { position: relative; width: 560px; height: 190px; background: #f9fafb; border: 1px dashed #9ca3af; }
+  .abs { position: absolute; width: 96px; height: 44px; background: #bfdbfe; border: 1px solid #3b82f6; padding: 4px; }
+  .a1 { left: 10px; top: 10px; }
+  .a2 { right: 10px; top: 10px; background: #fde68a; border-color: #d97706; }
+  .a3 { left: 50%; top: 40px; margin-left: -48px; background: #dcfce7; border-color: #22c55e; }
+  .a4 { right: 20px; bottom: 10px; background: #fce7f3; border-color: #ec4899; }
+  .a5 { left: 30px; bottom: 12px; width: 130px; height: 34px; background: #ede9fe; border-color: #8b5cf6; }
+  .a6 { left: 0; top: 0; right: 0; height: 24px; background: rgba(17,24,39,0.85); color: #fff; border: none; }
+
+  .z-wrap { position: relative; width: 420px; height: 150px; }
+  .z { position: absolute; width: 120px; height: 90px; padding: 8px; border: 2px solid #111827; }
+  .z1 { left: 10px; top: 10px; background: #fecaca; z-index: 1; }
+  .z2 { left: 60px; top: 34px; background: #bbf7d0; z-index: 3; }
+  .z3 { left: 110px; top: 14px; background: #bfdbfe; z-index: 2; }
+  .z4 { left: 180px; top: 46px; background: #fde68a; z-index: 0; }
+
+  .rel-parent { width: 500px; background: #f3f4f6; padding: 10px; border: 1px solid #e5e7eb; }
+  .rel { position: relative; background: #e0e7ff; border: 1px solid #6366f1; padding: 8px; margin-bottom: 8px; }
+  .rel .badge { position: relative; left: 24px; top: -6px; background: #4f46e5; color: #fff; padding: 1px 6px; border-radius: 10px; font-size: 11px; }
+  .rel .abs-child { position: absolute; right: 8px; top: 8px; background: #16a34a; color: #fff; padding: 2px 6px; font-size: 11px; }
+
+  .float-wrap { width: 640px; border: 1px solid #d1d5db; padding: 10px; background: #fff; }
+  .float-wrap img { display: block; width: 90px; height: 64px; background: #93c5fd; border: 1px solid #2563eb; }
+  .fl { float: left; margin: 0 12px 8px 0; }
+  .fr { float: right; margin: 0 0 8px 12px; background: #fca5a5 !important; border-color: #b91c1c !important; }
+  .clear { clear: both; }
+  .clear-l { clear: left; }
+
+  .fixed-box { width: 320px; height: 96px; background: #f3f4f6; border: 1px dashed #9ca3af; position: relative; overflow: hidden; }
+  .sticky-sim { position: sticky; top: 0; background: #facc15; padding: 4px 8px; width: 120px; border: 1px solid #a16207; }
+  .sticky-note { padding: 8px; font-size: 12px; color: #4b5563; }
+
+  .pos-inline { width: 560px; border: 1px solid #e5e7eb; padding: 8px; margin-top: 10px; }
+  .pos-inline .sup { position: relative; top: -6px; font-size: 10px; background: #fde68a; }
+  .pos-inline .sub { position: relative; top: 4px; font-size: 10px; background: #bbf7d0; }
+  .pos-inline .absline { position: absolute; left: 0; right: 0; height: 2px; background: #ef4444; }
+  .pos-inline-parent { position: relative; }
+  .pos-inline .absline { top: 50%; }
+
+  .neg { width: 300px; background: #fef3c7; border: 1px solid #f59e0b; margin-left: 30px; padding: 6px; }
+  .neg .in { margin-left: -20px; margin-top: -8px; margin-bottom: 12px; background: #fde68a; padding: 4px 8px; border: 1px solid #d97706; }
+</style>
+</head>
+<body>
+  <h2>absolute in relative container</h2>
+  <div class="rel-wrap">
+    <div class="abs a6">left/top/right banner</div>
+    <div class="abs a1">left 10 top 10</div>
+    <div class="abs a2">right 10 top 10</div>
+    <div class="abs a3">centered via left 50% + margin</div>
+    <div class="abs a4">right 20 bottom 10</div>
+    <div class="abs a5">left 30 bottom 12</div>
+  </div>
+
+  <h2>z-index stacking</h2>
+  <div class="z-wrap">
+    <div class="z z1">z 1</div><div class="z z3">z 2</div><div class="z z2">z 3</div><div class="z z4">z 0</div>
+  </div>
+
+  <h2>relative offsets &amp; absolute badge</h2>
+  <div class="rel-parent">
+    <div class="rel">relative parent one <span class="badge">rel +24,-6</span><span class="abs-child">abs right/top</span></div>
+    <div class="rel">relative parent two <span class="abs-child">abs right/top</span></div>
+  </div>
+
+  <h2>floats &amp; clear</h2>
+  <div class="float-wrap">
+    <div class="fl" style="width:90px;height:64px;"></div>
+    Float left content: The quick brown fox jumps over the lazy dog and keeps running around the floated box for several lines so the wrapping is visible.
+    <div class="clear-l"></div>
+    <div class="fl" style="width:70px;height:50px;background:#fde68a;border-color:#d97706;"></div>
+    <div class="fr" style="width:70px;height:50px;"></div>
+    Left and right floats with text flowing between them. More words to make this wrap around at least three lines within the 640px container.
+    <div class="clear"></div>
+    <div>After clear: both, full width again.</div>
+  </div>
+
+  <h2>sticky</h2>
+  <div class="fixed-box">
+    <div class="sticky-sim">sticky top 0</div>
+    <div class="sticky-note">Sticky content sits under the header; with overflow hidden on the ancestor it stays at the top.</div>
+  </div>
+
+  <h2>relative on inline &amp; negative margins</h2>
+  <div class="pos-inline-parent">
+    <div class="pos-inline">Inline <span class="sup">sup</span> text and <span class="sub">sub</span> text relative offsets.<span class="absline"></span></div>
+  </div>
+  <div class="neg"><div class="in">negative margins: left -20, top -8, bottom 12</div>following content after the negative-margin block</div>
+</body>
+</html>

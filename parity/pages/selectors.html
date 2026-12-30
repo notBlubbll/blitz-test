@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>core-selectors</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --accent: #4f46e5; --pad: 10px; --radius: 8px; }
+  body { margin: 0; padding: 24px; font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; color: #111827; background: #fff; }
+  h2 { font-size: 16px; margin: 20px 0 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; margin-bottom: 10px; }
+  .item { width: 92px; padding: var(--pad); border: 1px solid #d1d5db; border-radius: var(--radius); background: #fff; text-align: center; }
+
+  /* structural pseudo-classes */
+  .struct .item:first-child { background: #fee2e2; border-color: #ef4444; }
+  .struct .item:last-child { background: #dbeafe; border-color: #3b82f6; }
+  .struct .item:nth-child(3) { background: #dcfce7; border-color: #22c55e; }
+  .struct .item:nth-child(odd) { font-weight: 700; }
+  .struct .item:nth-child(2n+4) { color: #b45309; }
+  .struct .item:nth-last-child(2) { border-width: 2px; }
+
+  /* of-type */
+  .types p:first-of-type { color: #b91c1c; }
+  .types p:last-of-type { color: #1d4ed8; }
+  .types span:nth-of-type(2) { background: #fef3c7; }
+
+  /* combinators */
+  .comb > div { padding: 6px 8px; border: 1px solid #e5e7eb; margin-bottom: 6px; }
+  .comb > div + div { background: #f3f4f6; }
+  .comb > div ~ div { border-left: 4px solid #a78bfa; }
+  .comb > div.child { background: #ecfdf5; }
+
+  /* attribute selectors */
+  .attrs a[href] { color: #1d4ed8; }
+  .attrs a[href^="https"] { font-weight: 700; }
+  .attrs a[href$=".pdf"] { background: #fee2e2; padding: 2px 4px; }
+  .attrs a[href*="example"] { text-decoration: underline; }
+  .attrs [data-tags~="hot"] { background: #fef3c7; padding: 2px 4px; }
+  .attrs [lang|="en"] { border-bottom: 2px dashed #16a34a; }
+  .attrs input[type="checkbox"] { outline: 2px solid #f59e0b; }
+  .attrs .case[data-key="ABC"] { color: #7c3aed; }
+  .attrs .ci[data-key="abc" i] { background: #e0e7ff; padding: 2px 4px; }
+
+  /* :is / :where / :not */
+  .isw :is(.alpha, .beta) { background: #d1fae5; border-color: #10b981; }
+  .isw :where(.beta) { border-width: 2px; }
+  .isw .item:not(.alpha) { border-radius: 0; }
+  .isw .item:not(.alpha, .gamma) { color: #059669; }
+
+  /* :has */
+  .has-wrap { display: flex; gap: 10px; }
+  .card { width: 140px; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; background: #f9fafb; }
+  .card:has(.badge) { background: #dcfce7; border-color: #16a34a; }
+  .card:has(> .badge) { border-width: 3px; }
+  .card:has(+ .card) { border-right: 4px solid #6366f1; }
+  .badge { display: inline-block; padding: 2px 6px; border-radius: 999px; background: #16a34a; color: #fff; font-size: 11px; }
+
+  /* ::before / ::after */
+  .pseudo { position: relative; }
+  .pseudo .quote::before { content: "["; color: #dc2626; font-weight: 700; margin-right: 2px; }
+  .pseudo .quote::after { content: "]"; color: #dc2626; font-weight: 700; margin-left: 2px; }
+  .pseudo .star::before { content: "*"; color: #f59e0b; margin-right: 4px; }
+  .pseudo .block::before { content: ""; display: block; width: 40px; height: 6px; background: #8b5cf6; border-radius: 3px; margin-bottom: 6px; }
+  .pseudo .block::after { content: "→ after"; display: block; color: #6b7280; font-size: 11px; margin-top: 4px; }
+  .pseudo .num { counter-reset: n; }
+  .pseudo .num li { list-style: none; }
+  .pseudo .num li::before { counter-increment: n; content: counter(n) ". "; font-weight: 700; color: #ea580c; }
+
+  /* custom properties, fallbacks, calc */
+  .vars .a { background: var(--accent); color: #fff; }
+  .vars .b { padding: calc(var(--pad) * 2) calc(var(--pad) / 2); border: 1px solid var(--missing, #f97316); }
+  .vars .c { --accent: #0d9488; background: var(--accent); color: #fff; }
+  .vars .d { border-width: calc(2px + 1px); border-style: solid; border-color: var(--accent); }
+
+  /* :empty */
+  .empty span { display: inline-block; min-width: 24px; min-height: 20px; border: 1px solid #9ca3af; margin-right: 6px; }
+  .empty span:empty { background: #fde68a; border-color: #d97706; }
+
+  /* :checked :disabled :focus (static state) */
+  .state input:checked + label { color: #16a34a; font-weight: 700; }
+  .state input:disabled + label { color: #9ca3af; text-decoration: line-through; }
+  .state button:disabled { background: #e5e7eb; color: #9ca3af; border: 1px solid #d1d5db; }
+  .state button { padding: 6px 10px; border-radius: 6px; border: 1px solid #2563eb; background: #2563eb; color: #fff; }
+  .state label { margin-right: 12px; }
+</style>
+</head>
+<body>
+  <h2>:first-child :last-child :nth-child()</h2>
+  <div class="row struct">
+    <div class="item">1</div><div class="item">2</div><div class="item">3</div><div class="item">4</div><div class="item">5</div><div class="item">6</div><div class="item">7</div>
+  </div>
+
+  <h2>:first-of-type :last-of-type :nth-of-type</h2>
+  <div class="types">
+    <span>span 1</span><p>first p (red)</p><span>span 2 (yellow)</span><p>middle p</p><p>last p (blue)</p><span>span 3</span>
+  </div>
+
+  <h2>combinators: child, adjacent +, general ~</h2>
+  <div class="comb">
+    <div>row 1</div>
+    <div>row 2 (adjacent sibling)</div>
+    <div class="child">row 3 child (green; ~ left border)</div>
+    <div>row 4 (~ left border)</div>
+  </div>
+
+  <h2>attribute selectors</h2>
+  <div class="attrs">
+    <p><a href="https://example.com/page">https link with example</a> · <a href="http://other.test/x">http link</a> · <a href="/docs/report.pdf">local pdf</a> · <a>no href</a></p>
+    <p><span data-tags="sale hot new">hot tag</span> · <span data-tags="cold">cold tag</span> · <span lang="en-US">lang en-US</span> · <span lang="fr">lang fr</span></p>
+    <p><input type="checkbox" checked> <input type="text" value="text input"> <span class="case" data-key="ABC">case-sensitive ABC</span> <span class="ci" data-key="abc">case-insensitive flag</span></p>
+  </div>
+
+  <h2>:is() :where() :not()</h2>
+  <div class="row isw">
+    <div class="item alpha">alpha</div><div class="item beta">beta</div><div class="item gamma">gamma</div><div class="item delta">delta</div>
+  </div>
+
+  <h2>:has() probes</h2>
+  <div class="has-wrap">
+    <div class="card"><span class="badge">badge</span> card A (has direct badge)</div>
+    <div class="card">card B (no badge, followed by card)</div>
+    <div class="card"><div><span class="badge">nested</span></div> card C (nested badge)</div>
+  </div>
+
+  <h2>::before ::after counters</h2>
+  <div class="pseudo">
+    <p><span class="quote">quoted</span> and <span class="star">starred</span></p>
+    <div class="block">block with purple bar before and arrow after</div>
+    <ol class="num"><li>first</li><li>second</li><li>third</li></ol>
+  </div>
+
+  <h2>custom properties, fallback, calc</h2>
+  <div class="row vars">
+    <div class="item a">var accent</div>
+    <div class="item b">calc padding + fallback</div>
+    <div class="item c">local override</div>
+    <div class="item d">calc border</div>
+  </div>
+
+  <h2>:empty</h2>
+  <div class="empty"><span></span><span>x</span><span> </span><span></span></div>
+
+  <h2>:checked :disabled</h2>
+  <div class="state">
+    <input id="s1" type="checkbox" checked><label for="s1">checked label</label>
+    <input id="s2" type="checkbox"><label for="s2">unchecked label</label>
+    <input id="s3" type="checkbox" disabled><label for="s3">disabled label</label>
+    <button type="button" disabled>disabled button</button>
+    <button type="button">enabled button</button>
+  </div>
+</body>
+</html>

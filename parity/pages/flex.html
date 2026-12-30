@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>core-flex</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; color: #1f2937; background: #fff; }
+  h2 { font-size: 16px; margin: 18px 0 8px; }
+  .box { background: #e0e7ff; border: 1px solid #6366f1; padding: 6px 10px; border-radius: 4px; }
+  .row { display: flex; background: #f8fafc; border: 1px dashed #cbd5e1; margin-bottom: 10px; }
+  .row > .box { flex: 1; }
+  .row.start { justify-content: flex-start; }
+  .row.center { justify-content: center; }
+  .row.end { justify-content: flex-end; }
+  .row.between { justify-content: space-between; }
+  .row.around { justify-content: space-around; }
+  .row.evenly { justify-content: space-evenly; }
+  .row.gap { gap: 12px; }
+  .row .fixed { flex: 0 0 90px; }
+  .row .grow2 { flex: 2 1 0; }
+  .row .grow3 { flex: 3 1 0; }
+  .row.basis { align-items: flex-start; }
+  .row.basis .b1 { flex-basis: 140px; flex-grow: 0; }
+  .row.basis .b2 { flex-basis: 25%; flex-grow: 1; }
+  .col { display: flex; flex-direction: column; height: 110px; background: #f8fafc; border: 1px dashed #cbd5e1; gap: 6px; }
+  .col .box { flex: 1; }
+  .col .tall { flex: 2; }
+  .col-stretch { align-items: stretch; }
+  .col-center { align-items: center; }
+  .col-end { align-items: flex-end; }
+  .heights { display: flex; height: 84px; gap: 8px; align-items: flex-start; background: #f8fafc; border: 1px dashed #cbd5e1; }
+  .heights .h1 { height: 30px; }
+  .heights .h2 { height: 54px; align-self: center; }
+  .heights .h3 { height: 44px; align-self: flex-end; }
+  .wrap { display: flex; flex-wrap: wrap; gap: 8px; width: 420px; background: #f8fafc; border: 1px dashed #cbd5e1; padding: 8px; }
+  .wrap .box { width: 110px; }
+  .wrap .order2 { order: 2; background: #fde68a; border-color: #d97706; }
+  .wrap .order-1 { order: -1; background: #bbf7d0; border-color: #16a34a; }
+  .grow-row { display: flex; gap: 10px; }
+  .grow-row .box { flex: 1 1 0; }
+  .grow-row .wide { flex: 2 1 0; }
+  .minmax { display: flex; width: 500px; background: #f8fafc; border: 1px dashed #cbd5e1; }
+  .minmax .a { flex: 1; min-width: 160px; }
+  .minmax .b { flex: 1; max-width: 120px; }
+  .minmax .c { flex: 1; }
+</style>
+</head>
+<body>
+  <h2>justify-content</h2>
+  <div class="row start"><div class="box">A</div><div class="box">B</div><div class="box">C</div></div>
+  <div class="row center"><div class="box">A</div><div class="box">B</div><div class="box">C</div></div>
+  <div class="row end"><div class="box">A</div><div class="box">B</div><div class="box">C</div></div>
+  <div class="row between"><div class="box">A</div><div class="box">B</div><div class="box">C</div></div>
+  <div class="row around"><div class="box">A</div><div class="box">B</div><div class="box">C</div></div>
+  <div class="row evenly"><div class="box">A</div><div class="box">B</div><div class="box">C</div></div>
+
+  <h2>flex-grow / flex-shrink / gap</h2>
+  <div class="row gap"><div class="box fixed">fixed 90</div><div class="box grow2">grow 2</div><div class="box grow3">grow 3</div></div>
+  <div class="row basis"><div class="box b1">basis 140</div><div class="box b2">basis 25% + grow</div><div class="box">auto</div></div>
+  <div class="grow-row"><div class="box">1</div><div class="box wide">2</div><div class="box">1</div></div>
+  <div class="minmax"><div class="box a">min-width 160</div><div class="box b">max-width 120</div><div class="box c">flex 1</div></div>
+
+  <h2>align-items / align-self</h2>
+  <div class="heights"><div class="box h1">30</div><div class="box h2">54 centered</div><div class="box h3">44 end</div><div class="box">stretch</div></div>
+
+  <h2>column flex</h2>
+  <div class="row" style="gap: 12px;">
+    <div class="col"><div class="box">1</div><div class="box">2</div><div class="box tall">3 (flex 2)</div></div>
+    <div class="col col-stretch"><div class="box">1</div><div class="box">2</div></div>
+    <div class="col col-center"><div class="box">1</div><div class="box">2</div></div>
+    <div class="col col-end"><div class="box">1</div><div class="box">2</div></div>
+  </div>
+
+  <h2>wrap + order</h2>
+  <div class="wrap">
+    <div class="box">1</div><div class="box">2</div><div class="box order2">3 (order 2)</div><div class="box">4</div>
+    <div class="box">5</div><div class="box order-1">6 (order -1)</div><div class="box">7</div><div class="box">8</div>
+  </div>
+</body>
+</html>

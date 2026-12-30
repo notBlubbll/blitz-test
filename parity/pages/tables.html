@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>core-tables</title>
+<style>
+  body { margin: 0; padding: 24px; font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; color: #111827; background: #fff; }
+  h2 { font-size: 16px; margin: 20px 0 8px; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 14px; }
+  caption { caption-side: bottom; font-size: 12px; color: #6b7280; padding-top: 6px; text-align: left; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 10px; text-align: left; vertical-align: top; }
+  thead th { background: #eef2ff; font-weight: 700; }
+  tfoot td { background: #f9fafb; font-weight: 600; }
+  .striped tbody tr:nth-child(even) td { background: #f3f4f6; }
+  .compact { width: 420px; table-layout: fixed; }
+  .compact td, .compact th { padding: 4px 6px; font-size: 12px; }
+  .right td.num, .right th.num { text-align: right; }
+  .middle td { vertical-align: middle; }
+  .colored td:nth-child(2) { color: #b91c1c; }
+  .colored td:nth-child(3) { background: #fef3c7; }
+  .spaced { border-collapse: separate; border-spacing: 6px 4px; }
+  .spaced td, .spaced th { border: 1px solid #93c5fd; border-radius: 6px; }
+  .bord { border-collapse: separate; border-spacing: 0; }
+  .bord td, .bord th { border-left: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; border-top: none; }
+  .bord thead th { border-top: 2px solid #111827; }
+  .bord tbody tr:last-child td { border-bottom: 2px solid #111827; }
+  .narrow { width: 240px; }
+  .narrow td { word-break: break-word; }
+  .empty-cell { width: 60px; height: 46px; }
+  .tall-cell { height: 90px; vertical-align: bottom; }
+</style>
+</head>
+<body>
+  <h2>basic table</h2>
+  <table>
+    <caption>Table caption (bottom)</caption>
+    <thead>
+      <tr><th>Name</th><th>Role</th><th>Score</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Alice</td><td>Engineer</td><td>92</td><td>Works on layout</td></tr>
+      <tr><td>Bob</td><td>Designer</td><td>85</td><td>Works on colors</td></tr>
+      <tr><td>Carol</td><td>Manager</td><td>78</td><td>Works on schedules and planning</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td>Total</td><td>3 people</td><td>255</td><td>&nbsp;</td></tr>
+    </tfoot>
+  </table>
+
+  <h2>colspan / rowspan</h2>
+  <table class="striped">
+    <tbody>
+      <tr><td rowspan="2">span 2 rows</td><td colspan="2">span 2 cols</td><td>c</td></tr>
+      <tr><td>one</td><td>two</td><td>three</td></tr>
+      <tr><td>a</td><td colspan="3">wide cell across three columns</td></tr>
+      <tr><td colspan="4" style="text-align:center;">centered full row</td></tr>
+    </tbody>
+  </table>
+
+  <h2>numbers &amp; alignment</h2>
+  <table class="right colored middle">
+    <thead><tr><th>Item</th><th class="num">Price</th><th class="num">Qty</th><th>Info</th></tr></thead>
+    <tbody>
+      <tr><td>Widget</td><td class="num">12.50</td><td class="num">4</td><td>small text</td></tr>
+      <tr><td>Gadget with a much longer product name that wraps</td><td class="num">1,299.99</td><td class="num">1</td><td>more info</td></tr>
+    </tbody>
+  </table>
+
+  <h2>fixed layout, narrow, deliberate heights</h2>
+  <table class="compact narrow">
+    <tbody>
+      <tr><td>Fixed layout column one</td><td>Column two text that wraps inside fixed cells</td><td>Col3</td></tr>
+      <tr><td>short</td><td>longer text goes here to test wrapping and height</td><td>end</td></tr>
+    </tbody>
+  </table>
+  <table class="compact">
+    <tbody>
+      <tr><td class="empty-cell">x</td><td class="tall-cell">bottom aligned tall cell</td><td>normal cell<br>with a line break</td><td style="width:120px">fixed width td</td></tr>
+    </tbody>
+  </table>
+
+  <h2>separate borders &amp; spaced</h2>
+  <table class="spaced" style="width:520px">
+    <tbody><tr><th>H1</th><th>H2</th><th>H3</th></tr><tr><td>a</td><td>b</td><td>c</td></tr></tbody>
+  </table>
+  <table class="bord" style="width:520px">
+    <thead><tr><th>Col A</th><th>Col B</th></tr></thead>
+    <tbody><tr><td>1</td><td>2</td></tr><tr><td>3</td><td>4</td></tr></tbody>
+  </table>
+</body>
+</html>
