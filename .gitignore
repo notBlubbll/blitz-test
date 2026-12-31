@@ -5,10 +5,3 @@
 
 # cargo build output lives outside the repo (C:\blitz-demo-target via .cargo/config.toml)
 /target/
-
-# dioxus-demos build output (dx / cargo)
-/dioxus-demos/target/
-/dioxus-demos/.dx/
-/dioxus-demos/dist/
-/dioxus-demos/screenshots/*.tmp
-
