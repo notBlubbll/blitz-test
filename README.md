@@ -196,6 +196,24 @@ centres) through the real `handle_ui_event` path and assert on host state, text 
 computed layout width (30% of its track after 3 clicks), status text, and the body class toggle;
 clicking empty margin is ignored.
 
+## Dioxus demos (`dioxus-demos/`): dioxus-native + dioxus-web
+
+A second, independent app built on Dioxus 0.7.10: one codebase rendering on **dioxus-native 0.7.10**
+(the native Blitz 0.2 + Vello desktop renderer, winit window) and on **dioxus-web** (wasm32 in the
+browser). UI uses 17 styled components pulled from the [dioxuslabs.com/components](https://dioxuslabs.com/components)
+registry with `dx components add` (button, badge, card, checkbox, input, label, slider, switch,
+progress, accordion, tabs, dialog, dropdown_menu, tooltip, separator, toggle_group, avatar —
+built on `dioxus-primitives`).
+
+- Three demos: **Counter** (signals/memos + slider/progress), **Todo list** (controlled input,
+  keyed list, checkbox toggles, filters), **Components** (gallery of all 17 components with
+  working dialog/tabs/switch/accordion/dropdown/tooltip).
+- Build with `dx` (0.7.12): `dx build --platform desktop --renderer native` (~50 MB exe under the
+  target dir's `dx/.../debug/windows/app/`) and `dx build --platform web` (static site with a
+  4.7 MB wasm module). Verified with screenshots in `dioxus-demos/screenshots/` (native window
+  captures + Playwright on the wasm build, including add/toggle/filter/dialog/tab/switch
+  interactions). Details, commands and notes: [`dioxus-demos/README.md`](dioxus-demos/README.md).
+
 ## Layout
 
 ```
